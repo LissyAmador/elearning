@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+:root {
+  /* Document fallback (never pure black / never pure white as body text) */
+  --legacy-background: #f8fafc;
+  --legacy-foreground: #1e293b;
+
+  /* =========================================================
+     Design tokens — 60% Navy · 30% light · 10% CTA orange
+     ========================================================= */
+
+  /* Page */
+  --ds-color-page-background: #f8fafc;
+  --ds-color-page-background-alt: #f1f5f9;
+
+  /* Surfaces */
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-alt: #f8fafa;
+  --ds-color-surface-hover: #f1f5f9;
+
+  /* Borders */
+  --ds-color-border: #e2e8f0;
+  --ds-color-border-strong: #cbd5e1;
+
+  /* Text */
+  --ds-color-text-primary: #1e293b;
+  --ds-color-text-secondary: #475569;
+  --ds-color-text-muted: #94a3b8;
+
+  /* Brand */
+  --ds-color-primary: #0a2345;
+  --ds-color-info: #2563eb;
+  --ds-color-cta: #f59e0b;
+  --ds-color-cta-hover: #d97706;
+  --ds-color-on-brand: #f8fafc;
+  --ds-color-on-cta: #f8fafc;
+
+  /* States */
+  --ds-color-success: #16a34a;
+  --ds-color-error: #dc2626;
+  --ds-color-locked: #cbd5e1;
+  --ds-color-warning: #f59e0b;
+  --ds-color-correct-surface: rgb(22 163 74 / 0.1);
+  --ds-color-correct-border: rgb(22 163 74 / 0.4);
+  --ds-color-incorrect-surface: rgb(220 38 38 / 0.08);
+  --ds-color-incorrect-border: rgb(220 38 38 / 0.38);
+
+  /* Accent aliases (institutional navy — no purple) */
+  --ds-color-accent: var(--ds-color-primary);
+  --ds-color-accent-soft: rgb(10 35 69 / 0.08);
+  --ds-color-accent-border: rgb(10 35 69 / 0.28);
+  --ds-color-accent-glow: rgb(10 35 69 / 0.12);
+  --ds-color-selected-surface: rgb(37 99 235 / 0.08);
+  --ds-color-selected-border: rgb(37 99 235 / 0.42);
+  --ds-color-completed-surface: rgb(22 163 74 / 0.1);
+  --ds-color-completed-border: rgb(22 163 74 / 0.34);
+  --ds-color-locked-surface: #f1f5f9;
+  --ds-color-disabled-surface: #f1f5f9;
+  --ds-color-disabled-border: #e2e8f0;
+  --ds-color-disabled-text: #94a3b8;
+
+  /* Progress */
+  --ds-color-progress-track: #e2e8f0;
+  --ds-color-progress-fill: linear-gradient(90deg, #0a2345 0%, #f59e0b 100%);
+
+  /* Hero (navy institutional zone only) */
+  --ds-color-hero-background: #0a2345;
+  --ds-color-hero-text: #f8fafc;
+  --ds-color-hero-text-secondary: #cbd5e1;
+  --ds-color-hero-border: rgb(248 250 252 / 0.16);
+  --ds-color-hero-surface: rgb(248 250 252 / 0.08);
+  --ds-color-hero-grid: rgb(248 250 252 / 0.12);
+  --ds-color-hero-glow: rgb(37 99 235 / 0.2);
+  --ds-color-hero-dot: rgb(248 250 252 / 0.64);
+  --ds-hero-grid:
+    linear-gradient(var(--ds-color-hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-color-hero-grid) 1px, transparent 1px);
+
+  /* Backward-compatible aliases used by existing semantic utilities */
+  --ds-color-background: var(--ds-color-page-background);
+  --ds-color-background-secondary: var(--ds-color-page-background-alt);
+  --ds-color-hero: var(--ds-color-hero-background);
+  --ds-color-secondary: var(--ds-color-info);
+  --ds-color-creative: var(--ds-color-primary);
+  --ds-gradient-progress: var(--ds-color-progress-fill);
+
+  /* Typography */
+  --ds-font-size-label: 0.75rem;
+  --ds-font-size-body-sm: 0.875rem;
+  --ds-font-size-body: 1rem;
+  --ds-font-size-heading-sm: 1.5rem;
+  --ds-font-size-heading: 2.25rem;
+  --ds-font-size-display: 3.5rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-line-height-tight: 1.15;
+  --ds-line-height-heading: 1.25;
+  --ds-line-height-body: 1.75;
+  --ds-letter-spacing-label: 0.18em;
+  --ds-letter-spacing-heading: -0.03em;
+
+  /* Spacing */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+  --ds-space-20: 5rem;
+  --ds-space-24: 6rem;
+  --ds-space-section: clamp(3.5rem, 8vw, 6.5rem);
+
+  /* Radius */
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.75rem;
+  --ds-radius-lg: 1rem;
+  --ds-radius-xl: 1.5rem;
+  --ds-radius-full: 9999px;
+
+  /* Shadows for light UI */
+  --ds-shadow-surface: 0 8px 24px rgb(10 35 69 / 0.06);
+  --ds-shadow-elevated: 0 16px 36px rgb(10 35 69 / 0.1);
+  --ds-shadow-interactive: 0 8px 20px rgb(245 158 11 / 0.18);
+  --ds-shadow-focus: 0 0 0 3px rgb(37 99 235 / 0.22);
+
+  /* Motion */
+  --ds-transition-fast: 140ms;
+  --ds-transition-base: 200ms;
+  --ds-transition-slow: 320ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Opacity */
+  --ds-opacity-muted: 0.78;
+  --ds-opacity-locked: 0.72;
+  --ds-opacity-disabled: 0.55;
+
+  /* Focus */
+  --ds-focus-color: var(--ds-color-info);
+  --ds-focus-width: 2px;
+  --ds-focus-offset: 3px;
+}
+
+@theme inline {
+  /* Named tokens requested for the light corporate identity */
+  --color-page-background: var(--ds-color-page-background);
+  --color-page-background-alt: var(--ds-color-page-background-alt);
+  --color-hero-background: var(--ds-color-hero-background);
+  --color-hero-text: var(--ds-color-hero-text);
+  --color-hero-text-secondary: var(--ds-color-hero-text-secondary);
+
+  /* Core palette */
+  --color-background: var(--ds-color-page-background);
+  --color-background-secondary: var(--ds-color-page-background-alt);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-alt: var(--ds-color-surface-alt);
+  --color-surface-hover: var(--ds-color-surface-hover);
+  --color-border: var(--ds-color-border);
+  --color-border-strong: var(--ds-color-border-strong);
+  --color-text-primary: var(--ds-color-text-primary);
+  --color-text-secondary: var(--ds-color-text-secondary);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-primary: var(--ds-color-primary);
+  --color-info: var(--ds-color-info);
+  --color-secondary: var(--ds-color-info);
+  --color-creative: var(--ds-color-primary);
+  --color-success: var(--ds-color-success);
+  --color-warning: var(--ds-color-warning);
+  --color-error: var(--ds-color-error);
+  --color-locked: var(--ds-color-locked);
+  --color-cta: var(--ds-color-cta);
+  --color-cta-hover: var(--ds-color-cta-hover);
+  --color-on-brand: var(--ds-color-on-brand);
+  --color-on-cta: var(--ds-color-on-cta);
+  --color-hero: var(--ds-color-hero-background);
+  --color-hero-border: var(--ds-color-hero-border);
+  --color-hero-surface: var(--ds-color-hero-surface);
+  --color-hero-glow: var(--ds-color-hero-glow);
+  --color-hero-dot: var(--ds-color-hero-dot);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-soft: var(--ds-color-accent-soft);
+  --color-accent-border: var(--ds-color-accent-border);
+  --color-accent-glow: var(--ds-color-accent-glow);
+  --color-selected-surface: var(--ds-color-selected-surface);
+  --color-selected-border: var(--ds-color-selected-border);
+  --color-completed-surface: var(--ds-color-completed-surface);
+  --color-completed-border: var(--ds-color-completed-border);
+  --color-correct-surface: var(--ds-color-correct-surface);
+  --color-correct-border: var(--ds-color-correct-border);
+  --color-incorrect-surface: var(--ds-color-incorrect-surface);
+  --color-incorrect-border: var(--ds-color-incorrect-border);
+  --color-locked-surface: var(--ds-color-locked-surface);
+  --color-disabled-surface: var(--ds-color-disabled-surface);
+  --color-disabled-border: var(--ds-color-disabled-border);
+  --color-disabled-text: var(--ds-color-disabled-text);
+  --color-progress-track: var(--ds-color-progress-track);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --text-ui-label: var(--ds-font-size-label);
+  --text-ui-body-sm: var(--ds-font-size-body-sm);
+  --text-ui-body: var(--ds-font-size-body);
+  --text-ui-heading-sm: var(--ds-font-size-heading-sm);
+  --text-ui-heading: var(--ds-font-size-heading);
+  --text-ui-display: var(--ds-font-size-display);
+
+  --spacing-ui-1: var(--ds-space-1);
+  --spacing-ui-2: var(--ds-space-2);
+  --spacing-ui-3: var(--ds-space-3);
+  --spacing-ui-4: var(--ds-space-4);
+  --spacing-ui-5: var(--ds-space-5);
+  --spacing-ui-6: var(--ds-space-6);
+  --spacing-ui-8: var(--ds-space-8);
+  --spacing-ui-10: var(--ds-space-10);
+  --spacing-ui-12: var(--ds-space-12);
+  --spacing-ui-16: var(--ds-space-16);
+  --spacing-ui-20: var(--ds-space-20);
+  --spacing-ui-24: var(--ds-space-24);
+  --spacing-ui-section: var(--ds-space-section);
+
+  --radius-ui-sm: var(--ds-radius-sm);
+  --radius-ui-md: var(--ds-radius-md);
+  --radius-ui-lg: var(--ds-radius-lg);
+  --radius-ui-xl: var(--ds-radius-xl);
+  --radius-ui-full: var(--ds-radius-full);
+  --shadow-surface: var(--ds-shadow-surface);
+  --shadow-elevated: var(--ds-shadow-elevated);
+  --shadow-interactive: var(--ds-shadow-interactive);
+  --shadow-focus: var(--ds-shadow-focus);
+
+  --ease-standard: var(--ds-ease-standard);
+  --ease-emphasized: var(--ds-ease-emphasized);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Course identity stays light even if OS prefers dark */
+    --legacy-background: var(--ds-color-page-background);
+    --legacy-foreground: var(--ds-color-text-primary);
+  }
+}
+
+body {
+  background: var(--legacy-background);
+  color: var(--legacy-foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  Course theme attribute keys are data identifiers from the course model.
+  All map to institutional navy — never purple.
+*/
+[data-course-theme="violet"],
+[data-course-theme="blue"],
+[data-course-theme="emerald"],
+[data-course-theme="amber"] {
+  --ds-color-accent: var(--ds-color-primary);
+  --ds-color-accent-soft: rgb(10 35 69 / 0.08);
+  --ds-color-accent-border: rgb(10 35 69 / 0.28);
+  --ds-color-accent-glow: rgb(10 35 69 / 0.12);
+}
+
+@layer components {
+  /* CTA — solid orange, no gradients */
+  .button-primary {
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-cta);
+    color: var(--ds-color-on-cta);
+    box-shadow: var(--ds-shadow-interactive);
+    transition:
+      background-color var(--ds-transition-base) var(--ds-ease-standard),
+      box-shadow var(--ds-transition-base) var(--ds-ease-standard),
+      transform var(--ds-transition-base) var(--ds-ease-standard);
+  }
+
+  .button-primary:hover {
+    background: var(--ds-color-cta-hover);
+    box-shadow: var(--ds-shadow-elevated);
+    transform: translateY(-1px);
+  }
+
+  .button-primary:focus-visible,
+  .button-secondary:focus-visible,
+  .focus-ring:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-focus-color);
+    outline-offset: var(--ds-focus-offset);
+    box-shadow: var(--ds-shadow-focus);
+  }
+
+  .button-primary:disabled {
+    cursor: not-allowed;
+    background-color: var(--ds-color-disabled-surface);
+    border: 1px solid var(--ds-color-disabled-border);
+    color: var(--ds-color-disabled-text);
+    box-shadow: none;
+    opacity: var(--ds-opacity-disabled);
+    transform: none;
+  }
+
+  .button-secondary {
+    border: 1px solid var(--ds-color-primary);
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-surface);
+    color: var(--ds-color-primary);
+    transition:
+      background-color var(--ds-transition-base) var(--ds-ease-standard),
+      border-color var(--ds-transition-base) var(--ds-ease-standard),
+      transform var(--ds-transition-base) var(--ds-ease-standard);
+  }
+
+  .button-secondary:hover {
+    background: var(--ds-color-surface-hover);
+    border-color: var(--ds-color-primary);
+    transform: translateY(-1px);
+  }
+
+  .card,
+  .surface-card {
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-xl);
+    background: var(--ds-color-surface);
+    box-shadow: var(--ds-shadow-surface);
+  }
+
+  .card-interactive,
+  .surface-interactive {
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-xl);
+    background: var(--ds-color-surface);
+    box-shadow: var(--ds-shadow-surface);
+    transition:
+      background-color var(--ds-transition-base) var(--ds-ease-standard),
+      border-color var(--ds-transition-base) var(--ds-ease-standard),
+      box-shadow var(--ds-transition-base) var(--ds-ease-standard),
+      transform var(--ds-transition-base) var(--ds-ease-standard);
+  }
+
+  .card-interactive:hover,
+  .surface-interactive:hover {
+    background: var(--ds-color-surface-hover);
+    border-color: var(--ds-color-border-strong);
+    box-shadow: var(--ds-shadow-elevated);
+    transform: translateY(-2px);
+  }
+
+  .hero-surface {
+    border: 1px solid var(--ds-color-hero-border);
+    border-radius: var(--ds-radius-xl);
+    background: var(--ds-color-hero-background);
+    color: var(--ds-color-hero-text);
+    box-shadow: var(--ds-shadow-elevated);
+  }
+
+  .progress-track {
+    overflow: hidden;
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-progress-track);
+  }
+
+  .progress-fill {
+    border-radius: var(--ds-radius-full);
+    background-image: var(--ds-color-progress-fill);
+    transition: width var(--ds-transition-slow) var(--ds-ease-emphasized);
+  }
+
+  .state-selected {
+    border-color: var(--ds-color-selected-border);
+    background: var(--ds-color-selected-surface);
+    box-shadow: var(--ds-shadow-interactive);
+  }
+
+  .state-locked {
+    border-color: var(--ds-color-locked);
+    background: var(--ds-color-locked-surface);
+    color: var(--ds-color-text-muted);
+    opacity: var(--ds-opacity-locked);
+  }
+
+  .state-completed {
+    border-color: var(--ds-color-completed-border);
+    background: var(--ds-color-completed-surface);
+    color: var(--ds-color-success);
+  }
+
+  .state-correct {
+    border-color: var(--ds-color-correct-border);
+    background: var(--ds-color-correct-surface);
+    color: var(--ds-color-success);
+  }
+
+  .state-incorrect {
+    border-color: var(--ds-color-incorrect-border);
+    background: var(--ds-color-incorrect-surface);
+    color: var(--ds-color-error);
+  }
+
+  .text-eyebrow {
+    font-size: var(--ds-font-size-label);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-letter-spacing-label);
+    line-height: var(--ds-line-height-tight);
+    text-transform: uppercase;
+    color: var(--ds-color-primary);
+  }
+
+  .text-display {
+    font-size: var(--ds-font-size-display);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: var(--ds-letter-spacing-heading);
+    line-height: var(--ds-line-height-heading);
+    color: var(--ds-color-text-primary);
+  }
+
+  .text-body {
+    font-size: var(--ds-font-size-body);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-line-height-body);
+    color: var(--ds-color-text-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .button-primary:hover,
+  .button-secondary:hover,
+  .card-interactive:hover,
+  .surface-interactive:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .print-hidden,
+  header,
+  nav,
+  footer,
+  [aria-label="Navegación de la misión"],
+  [aria-label="Navegación entre misiones"] {
+    display: none !important;
+  }
+
+  #novatech-certificate,
+  .certificate-sheet {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #0a2345 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -14,12 +14,18 @@ export default function CoursesLayout({
       <header className="border-b border-border bg-surface shadow-surface">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
-            href="/cursos"
-            className="rounded-ui-sm text-sm font-bold tracking-[0.18em] text-primary focus-ring"
+            href="/cursos/novatech"
+            className="focus-ring group max-w-[min(100%,28rem)] rounded-ui-sm py-1"
+            aria-label="Desarrollado e implementado por Lissy Amador"
           >
-            EDUKIDS
+            <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-text-muted sm:text-[0.7rem]">
+              Desarrollado e implementado por
+            </span>
+            <span className="mt-1 block text-base font-bold tracking-[0.08em] text-cta transition-colors group-hover:text-cta-hover sm:text-lg sm:tracking-[0.12em]">
+              Lissy Amador
+            </span>
           </Link>
-          <span className="hidden text-xs font-medium text-text-muted sm:block">
+          <span className="hidden text-right text-xs font-medium uppercase tracking-[0.18em] text-text-muted sm:block">
             Experiencias que se viven
           </span>
         </div>

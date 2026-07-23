@@ -7,8 +7,10 @@ import {
   Clock3,
   Compass,
   HeartHandshake,
+  BookOpenCheck,
   Play,
   Rocket,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
   Users,
@@ -18,8 +20,10 @@ import {
 import { useState } from "react";
 
 import { Certificate } from "@/components/mission/certificate/certificate";
+import { InstructionalDesignView } from "@/components/course/instructional-design-view";
 import { useViewMode } from "@/components/view-mode/view-mode-provider";
 import { useLearnerProfile } from "@/hooks/use-learner-profile";
+import { useProgress } from "@/hooks/use-progress";
 import { formatDuration } from "@/lib/course-theme";
 import type { CompetencyLevel } from "@/lib/storage/learner-profile-storage";
 import type { Course, MissionIcon } from "@/types/learning";
@@ -53,16 +57,28 @@ const demoLevels: CompetencyLevel[] = [
   "consolidado",
 ];
 
+type DemoPanel =
+  | "missions"
+  | "design"
+  | "certificate"
+  | "profile";
+
 export function CourseDemoView({ course }: CourseDemoViewProps) {
   const { clearMode } = useViewMode();
+  const { resetProgress } = useProgress();
   const { profile } = useLearnerProfile(course.id);
-  const [panel, setPanel] = useState<"missions" | "certificate" | "profile">(
-    "missions",
-  );
+  const [panel, setPanel] = useState<DemoPanel>("missions");
+  const [demoKey, setDemoKey] = useState(0);
 
   const learnerName =
     profile.learnerName.trim() || "Participante de demostración";
   const completedAt = profile.completedAt ?? new Date().toISOString();
+
+  const resetDemonstration = () => {
+    resetProgress();
+    setPanel("missions");
+    setDemoKey((value) => value + 1);
+  };
 
   return (
     <main
@@ -76,20 +92,31 @@ export function CourseDemoView({ course }: CourseDemoViewProps) {
               Modo demostración
             </p>
             <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-text-primary sm:text-3xl">
-              Acceso libre para entrevista
+              Explora el curso y su diseño instruccional
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">
-              Explora cualquier misión sin restricciones. Esta vista no modifica
-              el progreso guardado del alumno.
+              Capa exclusiva para entrevista. Puedes abrir cualquier misión,
+              revisar el certificado y explicar el diseño sin alterar el
+              progreso del alumno.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={clearMode}
-            className="button-secondary inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold"
-          >
-            Volver al dashboard
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={resetDemonstration}
+              className="button-secondary inline-flex min-h-11 items-center gap-2 px-4 py-2 text-sm font-semibold"
+            >
+              <RotateCcw aria-hidden="true" className="size-4" />
+              Reiniciar demostración
+            </button>
+            <button
+              type="button"
+              onClick={clearMode}
+              className="button-secondary inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold"
+            >
+              Volver al dashboard
+            </button>
+          </div>
         </div>
       </div>
 
@@ -97,6 +124,11 @@ export function CourseDemoView({ course }: CourseDemoViewProps) {
         {(
           [
             { id: "missions", label: "Misiones", icon: Play },
+            {
+              id: "design",
+              label: "Diseño Instruccional",
+              icon: BookOpenCheck,
+            },
             { id: "profile", label: "Perfil de competencias", icon: Brain },
             { id: "certificate", label: "Certificado", icon: Award },
           ] as const
@@ -119,7 +151,7 @@ export function CourseDemoView({ course }: CourseDemoViewProps) {
       </div>
 
       {panel === "missions" ? (
-        <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <section key={`missions-${demoKey}`} className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {course.missions.map((mission, index) => {
             const Icon = missionIcons[mission.icon];
 
@@ -151,7 +183,7 @@ export function CourseDemoView({ course }: CourseDemoViewProps) {
                     href={`/cursos/${course.slug}/mision/${mission.slug}`}
                     className="button-primary inline-flex min-h-10 items-center gap-2 px-4 py-2 text-xs font-semibold"
                   >
-                    Abrir
+                    Abrir actividad
                     <Play aria-hidden="true" className="size-3.5" />
                   </Link>
                 </div>
@@ -160,6 +192,8 @@ export function CourseDemoView({ course }: CourseDemoViewProps) {
           })}
         </section>
       ) : null}
+
+      {panel === "design" ? <InstructionalDesignView /> : null}
 
       {panel === "profile" ? (
         <section className="card mt-8 p-6 sm:p-8">

@@ -2,10 +2,12 @@
 
 import {
   Award,
+  BookOpenCheck,
   FlaskConical,
   GraduationCap,
   LockKeyhole,
   Play,
+  RotateCcw,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -67,21 +69,21 @@ export function CourseDashboard({
           <ul className="mt-4 space-y-3 text-sm leading-6 text-text-secondary">
             <li className="flex gap-2">
               <Play aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
-              Experiencia real de aprendizaje.
+              Continuar curso con experiencia real.
             </li>
             <li className="flex gap-2">
               <LockKeyhole
                 aria-hidden="true"
                 className="mt-0.5 size-4 shrink-0 text-primary"
               />
-              Misiones bloqueadas según el avance.
+              Progreso y misiones bloqueadas.
             </li>
             <li className="flex gap-2">
               <Award
                 aria-hidden="true"
                 className="mt-0.5 size-4 shrink-0 text-primary"
               />
-              Continúa desde el progreso guardado.
+              Certificado al completar el recorrido.
             </li>
           </ul>
           <button
@@ -112,9 +114,31 @@ export function CourseDashboard({
             Modo Demostración
           </h2>
           <ul className="mt-4 space-y-3 text-sm leading-6 text-text-secondary">
-            <li>Acceso directo a cualquier misión.</li>
-            <li>No altera el progreso del alumno.</li>
-            <li>Certificado y perfil de competencias disponibles.</li>
+            <li className="flex gap-2">
+              <Play aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+              Ver cualquier misión y abrir actividades.
+            </li>
+            <li className="flex gap-2">
+              <BookOpenCheck
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Sección Diseño Instruccional para entrevista.
+            </li>
+            <li className="flex gap-2">
+              <Award
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Ver certificado y reiniciar demostración.
+            </li>
+            <li className="flex gap-2">
+              <RotateCcw
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              No altera el progreso del alumno.
+            </li>
           </ul>
           <button
             type="button"
